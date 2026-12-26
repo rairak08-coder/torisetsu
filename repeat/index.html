@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>脳内リピート停止ボタン</title>
-<meta name="claude:search" content="A one-minute Japanese tool for looping negative thoughts, styled as a record player. You name the thought as a song title, hold a button while breathing out to slow the record, then flip it to a kinder B-side and pick one small action. Keeps a private list of songs you stopped. Rumination, worry, cognitive defusion, calm-down button.">
+<meta name="claude:search" content="A one-minute Japanese tool for looping negative thoughts, styled as a record player. You name the thought as a song title, hold a button while breathing out to slow the record, then flip it to a kinder B-side and pick one small action. Keeps a private list of songs you stopped, and the record can carry your own photo. Rumination, worry, cognitive defusion, calm-down button.">
 <meta name="description" content="頭の中でくり返す考えを、レコードの針を上げるように止める1分の道具です。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -25,13 +25,15 @@ main{max-width:540px;margin:auto;padding:20px 16px 40px}
 .go{min-height:56px;border-radius:28px;background:var(--btn);color:var(--bink);font-weight:900;font-size:17px;padding:0 22px}.w{width:100%;margin-top:16px}
 .lk{background:none;text-decoration:underline;min-height:44px;padding:0;margin-top:10px}
 #hold{display:block;width:176px;height:176px;margin:14px auto 0;border-radius:50%;background:var(--hot);color:#fff;font-weight:900;font-size:20px;line-height:1.35;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .5s}#hold.on{transform:scale(.86)}
+.mini{display:flex;align-items:center;gap:14px;margin-top:26px;width:100%;background:none;text-align:left;padding:0}.mini svg{border-radius:50%;width:72px;flex:none;display:block}.mini span{text-decoration:underline;font-weight:700}
+#deck.ed{cursor:grab;touch-action:none}input[type=range]{width:100%;height:44px;accent-color:var(--hot)}label.go{display:flex;align-items:center;justify-content:center;cursor:pointer}label:focus-within{outline:4px solid var(--hot);outline-offset:3px}#file{position:absolute;opacity:0;width:1px;height:1px}
 .c{text-align:center}.ti{font-size:25px;font-weight:900;line-height:1.35;overflow-wrap:anywhere;margin:4px 0 6px}
 #say{min-height:3.4em;margin-top:10px}
 .box{background:var(--soft);border-radius:18px;padding:16px 18px;margin-top:18px}
 .lg{list-style:none;margin:10px 0 0;padding:0}.lg li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:2px solid var(--soft)}.lg strong{overflow-wrap:anywhere}.lg small{font-size:14px;grid-column:1/-1;overflow-wrap:anywhere}
 </style>
 <div id="top"></div>
-<div id="deck" hidden><svg viewBox="0 0 360 316" aria-hidden="true"><rect x="6" y="8" width="348" height="300" rx="26" fill="#e9e4f5"/><rect x="6" y="284" width="348" height="24" rx="12" fill="#c9c0e2"/><circle cx="150" cy="158" r="132" fill="#c9c0e2"/><g id="flip"><g id="rec"><circle cx="150" cy="158" r="126" fill="#17152e"/><g fill="none" stroke="#3a3763" stroke-width="2"><circle cx="150" cy="158" r="114"/><circle cx="150" cy="158" r="101"/><circle cx="150" cy="158" r="88"/><circle cx="150" cy="158" r="75"/><circle cx="150" cy="158" r="62"/></g><path d="M150 158 118 40a122 122 0 0 1 56-1Z" fill="#fff" opacity=".13"/><path d="M150 158 182 276a122 122 0 0 1-56 1Z" fill="#fff" opacity=".13"/><circle id="lab" cx="150" cy="158" r="48" fill="#7f78c9"/><text id="side" x="150" y="147" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">A面</text><circle cx="150" cy="158" r="6" fill="#e9e4f5"/></g></g><circle cx="302" cy="52" r="24" fill="#c9c0e2"/><g id="arm"><path d="M302 52V176l-34 40" fill="none" stroke="#4a4570" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="m272 206-22 22 12 12 20-24Z" fill="#ff6f61"/><circle cx="302" cy="52" r="13" fill="#4a4570"/></g><circle cx="318" cy="258" r="13" fill="#ff6f61"/></svg></div>
+<div id="deck" hidden><svg viewBox="0 0 360 316" aria-hidden="true"><rect x="6" y="8" width="348" height="300" rx="26" fill="#e9e4f5"/><rect x="6" y="284" width="348" height="24" rx="12" fill="#c9c0e2"/><circle cx="150" cy="158" r="132" fill="#c9c0e2"/><g id="flip"><g id="rec"><circle cx="150" cy="158" r="126" fill="#17152e"/><clipPath id="cp"><circle cx="150" cy="158" r="126"/></clipPath><image id="pic" x="24" y="32" width="252" height="252" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice" display="none"/><g id="gr" fill="none" stroke="#3a3763" stroke-width="2"><circle cx="150" cy="158" r="114"/><circle cx="150" cy="158" r="101"/><circle cx="150" cy="158" r="88"/><circle cx="150" cy="158" r="75"/><circle cx="150" cy="158" r="62"/></g><path d="M150 158 118 40a122 122 0 0 1 56-1Z" fill="#fff" opacity=".13"/><path d="M150 158 182 276a122 122 0 0 1-56 1Z" fill="#fff" opacity=".13"/><circle id="lab" cx="150" cy="158" r="48" fill="#7f78c9"/><text id="side" x="150" y="147" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">A面</text><circle id="ho" cx="150" cy="158" r="6" fill="#e9e4f5"/></g></g><circle cx="302" cy="52" r="24" fill="#c9c0e2"/><g id="arm"><path d="M302 52V176l-34 40" fill="none" stroke="#4a4570" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="m272 206-22 22 12 12 20-24Z" fill="#ff6f61"/><circle cx="302" cy="52" r="13" fill="#4a4570"/></g><circle cx="318" cy="258" r="13" fill="#ff6f61"/></svg></div>
 <div id="app"></div></main>
 <script>
 {
@@ -48,6 +50,20 @@ const A=[
 const G=['本当にそうかは、まだわからない','疲れているから、悪く見えているのかも','友だちが同じことを言ったら「大丈夫だよ」と言うよね','続きは、明日考えればいい'];
 const N=['窓の外で、青いものをひとつ探す','立ち上がって、ゆっくり伸びる','手を洗って、水の温度を感じる','好きな曲を、本当にかける','だれかに「ねえ」とだけ送る','いま目の前の用事に戻る'];
 let log=[];try{const o=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(o))log=o.filter(x=>x&&typeof x.t==='string'&&x.n>0)}catch{}
+// レコードの写真。端末の中だけに置く
+let pic='',gray='';const PK='repeat1pic';
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const cv=n=>{const c=document.createElement('canvas');c.width=c.height=n;return c};
+async function setPic(u){
+  if(!u){pic=gray='';return}
+  const i=await load(u),c=cv(480),x=c.getContext('2d');x.drawImage(i,0,0,480,480);const d=x.getImageData(0,0,480,480),a=d.data;
+  for(let k=0;k<a.length;k+=4){const g=(a[k]*.3+a[k+1]*.59+a[k+2]*.11)*.72;a[k]=g;a[k+1]=g;a[k+2]=g+12}
+  x.putImageData(d,0,0);pic=u;gray=c.toDataURL('image/jpeg',.8);
+}
+function label(k){
+  const h=!!pic;$('lab').setAttribute('fill',k==='A'?'#7f78c9':'#ff6f61');$('lab').setAttribute('r',h?24:48);$('side').textContent=h?k:k+'面';$('side').setAttribute('y',h?167:147);$('ho').setAttribute('display',h?'none':'');
+  $('gr').setAttribute('stroke',h?'#fff':'#3a3763');$('gr').setAttribute('opacity',h?.2:1);$('pic').setAttribute('display',h?'':'none');if(h)$('pic').setAttribute('href',k==='A'?gray:pic);
+}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(log.slice(0,100)))}catch{}};
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const x in p)x==='class'?e.className=p[x]:x in e?e[x]=p[x]:e.setAttribute(x,p[x]);e.append(...k);return e};
 const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,class:c});
@@ -72,13 +88,33 @@ function home(){
   const i=el('input',{id:'free',maxLength:40,autocomplete:'off',placeholder:'自分で書く','aria-label':'頭の中で流れている考えを自分で書く'}),g=()=>{const t=i.value.trim();if(!t){i.focus();return}risk(t)?care():play(t)};
   i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)g()};
   const k=[el('h2',{textContent:'いま、どんな曲が流れていますか？'}),el('div',{class:'op two'},...A.map(([t])=>btn(t,()=>play(t)))),el('div',{class:'row'},i,btn('かける',g,'go'))];
+  const m=el('button',{type:'button',class:'mini',onclick:edit});m.innerHTML='<svg viewBox="22 30 256 256" aria-hidden="true"><circle cx="150" cy="158" r="126" fill="#17152e" stroke="#fff" stroke-opacity=".5" stroke-width="4"/></svg>';
+  if(pic){const im=$('pic').cloneNode();im.removeAttribute('id');im.setAttribute('href',pic);im.setAttribute('display','');m.firstChild.append(im)}
+  m.firstChild.append(Object.assign($('lab').cloneNode(),{id:''}));m.firstChild.lastChild.setAttribute('r',pic?24:48);m.firstChild.lastChild.setAttribute('fill','#ff6f61');
+  m.append(el('span',{textContent:pic?'レコードの写真を変える':'レコードを好きな写真にする'}));k.push(m);
   if(log.length){k.push(el('h2',{style:'margin-top:34px',textContent:'これまでに止めた曲'}),el('ul',{class:'lg'},...[...log].sort((a,b)=>b.n-a.n||b.at-a.at).slice(0,12).map(x=>el('li',{},el('strong',{textContent:x.t}),el('span',{textContent:`${x.n}回`}),el('small',{textContent:`B面：${x.b||'まだありません'}`})))));
     const d=btn('記録をぜんぶ消す',()=>{if(!d.dataset.y){d.dataset.y=1;d.textContent='本当に消す';return}log=[];save();home()},'lk');k.push(d)}
   k.push(el('p',{style:'font-size:13px;margin-top:22px',textContent:'書いたことは、この端末の中だけに残ります。気持ちを落ち着けるための道具で、治療の代わりにはなりません。つらさが続いて、眠りや生活に響くときは、医療機関や地域の相談窓口に話してみてください。'}));
   $('app').replaceChildren(...k);scrollTo(0,0);
 }
+// 写真を選んで、位置と大きさを合わせる
+function edit(){
+  stage='edit';goal=sp=0;ang=0;$('rec').setAttribute('transform','');document.body.className='b';$('deck').hidden=false;arm(false);label('B');
+  $('top').replaceChildren();let img=null,z=1,ox=0,oy=0,q=0;
+  const say=el('p',{class:'c',style:'min-height:1.7em;margin-top:8px','aria-live':'polite',textContent:pic?'いまのレコードです。':'スマホの中の写真を選べます。'}),f=el('input',{id:'file',type:'file',accept:'image/*'}),lb=el('label',{class:'go w'},'写真を選ぶ',f),rg=el('input',{id:'zoom',type:'range',min:'1',max:'3',step:'0.01',value:'1','aria-label':'写真の大きさ'}),zb=el('div',{hidden:true},el('label',{htmlFor:'zoom',textContent:'大きさ'}),rg);
+  const paint=()=>{q=0;if(!img)return'';const c=cv(480),x=c.getContext('2d'),w=img.naturalWidth,h=img.naturalHeight,k=480/Math.min(w,h)*z,mx=(w*k-480)/2,my=(h*k-480)/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy));x.fillStyle='#fff';x.fillRect(0,0,480,480);x.drawImage(img,240-w*k/2+ox,240-h*k/2+oy,w*k,h*k);return c.toDataURL('image/jpeg',.82)};
+  const show=()=>{const u=paint();if(u&&stage==='edit'){$('pic').setAttribute('href',u);$('pic').setAttribute('display','')}},draw=()=>{q||=requestAnimationFrame(show)};
+  const ok=btn('このレコードにする',async()=>{const u=paint();try{await setPic(u)}catch{say.textContent='写真を読みこめませんでした。別の写真で試してください。';return}let kept=true;try{localStorage.setItem(PK,u)}catch{kept=false}bye();home();if(!kept)$('top').append(el('p',{textContent:'写真を保存できなかったため、ページを閉じると元のレコードに戻ります。'}))},'go w');ok.hidden=true;
+  f.onchange=async()=>{const file=f.files[0];if(!file)return;const u=URL.createObjectURL(file);try{const i=await load(u);if(!i.naturalWidth)throw 0;img=i;z=1;ox=oy=0;rg.value=1;$('gr').setAttribute('stroke','#fff');$('gr').setAttribute('opacity',.2);$('lab').setAttribute('r',24);$('side').textContent='B';$('side').setAttribute('y',167);$('ho').setAttribute('display','none');show();zb.hidden=ok.hidden=false;lb.firstChild.textContent='別の写真を選ぶ';lb.className='lk';lb.style.cssText='display:block;text-align:center;cursor:pointer;position:relative';say.textContent='レコードを指で動かすと、位置を合わせられます。';D.className='ed'}catch{say.textContent='この写真は開けませんでした。別の写真で試してください。'}f.value=''};
+  rg.oninput=()=>{z=+rg.value;draw()};
+  const D=$('deck');let px=null;D.onpointerdown=e=>{if(!img)return;D.setPointerCapture?.(e.pointerId);px=[e.clientX,e.clientY]};D.onpointermove=e=>{if(!px)return;const k=480/(D.clientWidth*252/360);ox+=(e.clientX-px[0])*k;oy+=(e.clientY-px[1])*k;px=[e.clientX,e.clientY];draw()};D.onpointerup=D.onpointercancel=()=>px=null;
+  const bye=()=>{D.className='';D.onpointerdown=D.onpointermove=D.onpointerup=D.onpointercancel=null};
+  const k=[el('h2',{class:'c',tabIndex:-1,textContent:'レコードの写真'}),say,zb,ok,lb];
+  if(pic)k.push(btn('黒いレコードに戻す',()=>{setPic('');try{localStorage.removeItem(PK)}catch{}bye();home()},'lk'));
+  k.push(el('p',{style:'font-size:14px;margin-top:14px',textContent:'写真はどこにも送られず、この端末の中だけに残ります。'}),btn('もどる',()=>{bye();home()},'lk'));screen(...k);
+}
 function play(t){
-  cur=t;stage='stop';hold=part=0;document.body.className='';$('top').replaceChildren();$('deck').hidden=false;$('lab').setAttribute('fill','#7f78c9');$('side').textContent='A面';arm(true);goal=sp=1;run();
+  cur=t;stage='stop';hold=part=0;document.body.className='';$('top').replaceChildren();$('deck').hidden=false;label('A');arm(true);goal=sp=1;run();
   const b=el('button',{id:'hold',type:'button',textContent:'押したまま\n息を吐く',style:'white-space:pre-line'}),say=el('p',{id:'say',class:'c','aria-live':'polite',textContent:'細く、長く。吐いているあいだ、回転が落ちていきます。'});
   const dn=e=>{if(stage!=='stop')return;e.preventDefault();on=true;part=0;b.className='on';b.textContent='ふーーっ'},up=()=>{if(!on)return;on=false;b.className='';if(stage==='stop'){b.textContent='押したまま\n息を吐く';say.textContent=hold>8500?'あと少しです。吸って、もう一度。':'はなして、吸って。準備ができたら、もう一度。'}};
   b.onpointerdown=e=>{b.setPointerCapture?.(e.pointerId);dn(e)};b.onpointerup=b.onpointercancel=up;b.oncontextmenu=e=>e.preventDefault();b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)dn(e)};b.onkeyup=up;b.onblur=up;
@@ -98,7 +134,7 @@ function side(){
 }
 async function flip(t){
   bs=t;stage='b';const x=log.find(x=>x.t===cur);if(x){x.b=t;save()}$('app').replaceChildren();
-  const f=$('flip'),sw=()=>{$('lab').setAttribute('fill','#ff6f61');$('side').textContent='B面';document.body.className='b'};
+  const f=$('flip'),sw=()=>{label('B');document.body.className='b'};
   if(calm||!f.animate)sw();else{await f.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:320,easing:'ease-in'}).finished;sw();await f.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:380,easing:'ease-out'}).finished}
   if(stage!=='b')return;arm(true);goal=.3;run();
   screen(el('p',{class:'c',textContent:'B面、再生中'}),el('p',{class:'c ti',tabIndex:-1,textContent:`♪ ${t}`}),el('h2',{style:'margin-top:20px;font-size:20px',textContent:'次の1分、何をしますか？'}),el('div',{class:'op'},...N.map(t=>btn(t,()=>end(t)))));
@@ -107,5 +143,6 @@ function end(t){
   stage='end';goal=.3;screen(el('div',{class:'c'},el('p',{class:'ti',style:'margin-top:12px',tabIndex:-1,textContent:t}),el('p',{textContent:'画面を閉じて、いってらっしゃい。'}),el('div',{class:'box',style:'text-align:left'},el('p',{textContent:`A面　${cur}`}),el('p',{style:'font-weight:900',textContent:`B面　${bs}`})),btn('最初の画面に戻る',home,'lk')));
 }
 home();
+try{const u=localStorage.getItem(PK);if(u?.startsWith('data:image/'))setPic(u).then(()=>{if(stage==='home')home()}).catch(()=>{})}catch{}
 }
 </script></body></html>
