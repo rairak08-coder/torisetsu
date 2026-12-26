@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>脳内リピート停止ボタン</title>
+<meta name="claude:search" content="A one-minute Japanese tool for looping negative thoughts, styled as a record player. You name the thought as a song title, hold a button while breathing out to slow the record, then flip it to a kinder B-side and pick one small action. Keeps a private list of songs you stopped. Rumination, worry, cognitive defusion, calm-down button.">
+<meta name="description" content="頭の中でくり返す考えを、レコードの針を上げるように止める1分の道具です。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#2b2960;--ink:#fff;--soft:#403d80;--btn:#fff;--bink:#2b2960;--hot:#ff6f61}
+body.b{color-scheme:light;--bg:#ffd05c;--ink:#33224a;--soft:#ffe49c;--btn:#33224a;--bink:#fff;--hot:#d9402f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;transition:background 1.4s,color 1s;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-weight:900;line-height:1.35}h1{font-size:clamp(28px,8vw,40px)}h2{font-size:23px}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+main{max-width:540px;margin:auto;padding:20px 16px 40px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#deck{width:min(100%,370px);margin:0 auto;display:block}
+#deck svg{display:block;width:100%}#arm{transform-origin:302px 52px;transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+#flip{transform-origin:150px 158px}
+.op{display:grid;gap:9px;margin-top:14px}.op.two{grid-template-columns:1fr 1fr}
+.op button{min-height:56px;border-radius:14px;background:var(--soft);font-weight:700;padding:8px 14px;text-align:left;line-height:1.4}
+.row{display:flex;gap:8px;margin-top:12px}.row input{flex:1;min-height:52px;border:0;border-radius:14px;padding:0 14px;background:#fff;color:#33224a;font-size:16px}
+.go{min-height:56px;border-radius:28px;background:var(--btn);color:var(--bink);font-weight:900;font-size:17px;padding:0 22px}.w{width:100%;margin-top:16px}
+.lk{background:none;text-decoration:underline;min-height:44px;padding:0;margin-top:10px}
+#hold{display:block;width:176px;height:176px;margin:14px auto 0;border-radius:50%;background:var(--hot);color:#fff;font-weight:900;font-size:20px;line-height:1.35;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .5s}#hold.on{transform:scale(.86)}
+.c{text-align:center}.ti{font-size:25px;font-weight:900;line-height:1.35;overflow-wrap:anywhere;margin:4px 0 6px}
+#say{min-height:3.4em;margin-top:10px}
+.box{background:var(--soft);border-radius:18px;padding:16px 18px;margin-top:18px}
+.lg{list-style:none;margin:10px 0 0;padding:0}.lg li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:2px solid var(--soft)}.lg strong{overflow-wrap:anywhere}.lg small{font-size:14px;grid-column:1/-1;overflow-wrap:anywhere}
+</style>
+<div id="top"></div>
+<div id="deck" hidden><svg viewBox="0 0 360 316" aria-hidden="true"><rect x="6" y="8" width="348" height="300" rx="26" fill="#e9e4f5"/><rect x="6" y="284" width="348" height="24" rx="12" fill="#c9c0e2"/><circle cx="150" cy="158" r="132" fill="#c9c0e2"/><g id="flip"><g id="rec"><circle cx="150" cy="158" r="126" fill="#17152e"/><g fill="none" stroke="#3a3763" stroke-width="2"><circle cx="150" cy="158" r="114"/><circle cx="150" cy="158" r="101"/><circle cx="150" cy="158" r="88"/><circle cx="150" cy="158" r="75"/><circle cx="150" cy="158" r="62"/></g><path d="M150 158 118 40a122 122 0 0 1 56-1Z" fill="#fff" opacity=".13"/><path d="M150 158 182 276a122 122 0 0 1-56 1Z" fill="#fff" opacity=".13"/><circle id="lab" cx="150" cy="158" r="48" fill="#7f78c9"/><text id="side" x="150" y="147" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">A面</text><circle cx="150" cy="158" r="6" fill="#e9e4f5"/></g></g><circle cx="302" cy="52" r="24" fill="#c9c0e2"/><g id="arm"><path d="M302 52V176l-34 40" fill="none" stroke="#4a4570" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="m272 206-22 22 12 12 20-24Z" fill="#ff6f61"/><circle cx="302" cy="52" r="13" fill="#4a4570"/></g><circle cx="318" cy="258" r="13" fill="#ff6f61"/></svg></div>
+<div id="app"></div></main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='repeat1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const A=[
+['どうせ私なんて','うまくいかない日も、できる日もある','疲れているから、自分に厳しくなっているのかも','友だちには、こんなこと言わないよね'],
+['あの一言、まずかったかな','相手は、もう気にしていないかも','気になるなら、次に会ったとき聞けばいい','言い方を間違える日は、だれにでもある'],
+['嫌われたかもしれない','本当に嫌われたかは、まだわからない','相手は、忙しかっただけかも','全員に好かれなくても、大丈夫'],
+['もう間に合わない','ひとつだけ、先に終わらせよう','遅れそうなら、早めに相談すればいい','全部は、やらなくていいかもしれない'],
+['全部、私のせい','私のせいの部分は、全部じゃない','直せるところだけ、直せばいい','ほかの人や、タイミングの問題もある'],
+['なんで私ばっかり','しんどいのは、気のせいじゃない','ひとつだけ、だれかに頼んでみよう','今日は、ここまでにしていい'],
+['ちゃんとしなきゃ','6割できたら、今日は合格','ちゃんとしていない日があっても、いい','いま休んだほうが、明日が楽になる'],
+['この先どうしよう','先のことは、今日決めなくていい','今日やることを、ひとつだけ決めよう','不安なのは、大事に考えているから']];
+const G=['本当にそうかは、まだわからない','疲れているから、悪く見えているのかも','友だちが同じことを言ったら「大丈夫だよ」と言うよね','続きは、明日考えればいい'];
+const N=['窓の外で、青いものをひとつ探す','立ち上がって、ゆっくり伸びる','手を洗って、水の温度を感じる','好きな曲を、本当にかける','だれかに「ねえ」とだけ送る','いま目の前の用事に戻る'];
+let log=[];try{const o=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(o))log=o.filter(x=>x&&typeof x.t==='string'&&x.n>0)}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(log.slice(0,100)))}catch{}};
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const x in p)x==='class'?e.className=p[x]:x in e?e[x]=p[x]:e.setAttribute(x,p[x]);e.append(...k);return e};
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,onclick:f,class:c});
+let cur='',bs='',ang=0,sp=0,goal=0,last=0,hold=0,part=0,raf=0;
+const arm=on=>$('arm').style.transform=on?'rotate(14deg)':'rotate(-14deg)';
+function tick(t){const d=Math.min(50,t-last||0);last=t;sp+=(goal-sp)*Math.min(1,d/260);if(!calm){ang=(ang+sp*d*.2)%360;$('rec').setAttribute('transform',`rotate(${ang} 150 158)`)}step(d);raf=(goal||sp>.004||stage==='stop')?requestAnimationFrame(tick):0}
+const run=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+let stage='';
+function screen(...k){$('app').replaceChildren(...k);scrollTo(0,0);const h=$('app').querySelector('[tabindex="-1"]')||$('top').querySelector('[tabindex="-1"]');h?.focus({preventScroll:true})}
+const H=t=>el('h2',{textContent:t,tabIndex:-1});
+// 命や安全にかかわる言葉は、曲にせず相談先を出す
+const risk=t=>/死にたい|しにたい|死のう|死ねば|消えたい|きえたい|いなくなりたい|自殺|自傷|リスカ|生きていたくない|生きる意味がない|殺され|殴られ|なぐられ/.test(t.normalize('NFKC').replace(/[\s、。]/g,''));
+function care(){
+  stage='care';$('deck').hidden=true;document.body.className='';$('top').replaceChildren();
+  screen(H('教えてくれて、ありがとうございます'),el('p',{style:'margin-top:12px',textContent:'それは、この道具で止めようとしなくていい、とても重い気持ちだと思います。ひとりで抱えずに、いま話せる人に伝えてほしいです。'}),
+    el('div',{class:'box'},el('strong',{textContent:'よりそいホットライン'}),el('p',{},el('a',{href:'tel:0120279338',style:'color:inherit;font-size:24px;font-weight:900',textContent:'0120-279-338'})),el('p',{textContent:'24時間、無料で話せます。'})),
+    el('div',{class:'box'},el('p',{textContent:'いま命の危険があるときは119、だれかに危害を加えられているときは110へ。近くに人がいたら、「そばにいて」と伝えてください。'})),btn('最初の画面に戻る',home,'lk'));
+}
+function home(){
+  stage='home';goal=0;document.body.className='';$('deck').hidden=true;
+  $('top').replaceChildren(el('h1',{textContent:'脳内リピート停止ボタン',tabIndex:-1}),el('p',{style:'margin:6px 0 20px',textContent:'同じ考えがぐるぐるするとき、針を上げに来る場所です。'}));
+  const i=el('input',{id:'free',maxLength:40,autocomplete:'off',placeholder:'自分で書く','aria-label':'頭の中で流れている考えを自分で書く'}),g=()=>{const t=i.value.trim();if(!t){i.focus();return}risk(t)?care():play(t)};
+  i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)g()};
+  const k=[el('h2',{textContent:'いま、どんな曲が流れていますか？'}),el('div',{class:'op two'},...A.map(([t])=>btn(t,()=>play(t)))),el('div',{class:'row'},i,btn('かける',g,'go'))];
+  if(log.length){k.push(el('h2',{style:'margin-top:34px',textContent:'これまでに止めた曲'}),el('ul',{class:'lg'},...[...log].sort((a,b)=>b.n-a.n||b.at-a.at).slice(0,12).map(x=>el('li',{},el('strong',{textContent:x.t}),el('span',{textContent:`${x.n}回`}),el('small',{textContent:`B面：${x.b||'まだありません'}`})))));
+    const d=btn('記録をぜんぶ消す',()=>{if(!d.dataset.y){d.dataset.y=1;d.textContent='本当に消す';return}log=[];save();home()},'lk');k.push(d)}
+  k.push(el('p',{style:'font-size:13px;margin-top:22px',textContent:'書いたことは、この端末の中だけに残ります。気持ちを落ち着けるための道具で、治療の代わりにはなりません。つらさが続いて、眠りや生活に響くときは、医療機関や地域の相談窓口に話してみてください。'}));
+  $('app').replaceChildren(...k);scrollTo(0,0);
+}
+function play(t){
+  cur=t;stage='stop';hold=part=0;document.body.className='';$('top').replaceChildren();$('deck').hidden=false;$('lab').setAttribute('fill','#7f78c9');$('side').textContent='A面';arm(true);goal=sp=1;run();
+  const b=el('button',{id:'hold',type:'button',textContent:'押したまま\n息を吐く',style:'white-space:pre-line'}),say=el('p',{id:'say',class:'c','aria-live':'polite',textContent:'細く、長く。吐いているあいだ、回転が落ちていきます。'});
+  const dn=e=>{if(stage!=='stop')return;e.preventDefault();on=true;part=0;b.className='on';b.textContent='ふーーっ'},up=()=>{if(!on)return;on=false;b.className='';if(stage==='stop'){b.textContent='押したまま\n息を吐く';say.textContent=hold>8500?'あと少しです。吸って、もう一度。':'はなして、吸って。準備ができたら、もう一度。'}};
+  b.onpointerdown=e=>{b.setPointerCapture?.(e.pointerId);dn(e)};b.onpointerup=b.onpointercancel=up;b.oncontextmenu=e=>e.preventDefault();b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)dn(e)};b.onkeyup=up;b.onblur=up;
+  screen(el('p',{class:'c',textContent:'リピート中'}),el('p',{class:'c ti',textContent:`♪ ${t}`,tabIndex:-1}),b,say,el('div',{class:'c'},btn('息はとばして、針を上げる',lift,'lk')));
+}
+let on=false;
+function step(d){if(stage!=='stop'||!on)return;part+=d;if(part>6500){$('say').textContent='ここで一度はなして、吸ってください。';return}hold+=d;goal=Math.max(.06,1-hold/12500);if(hold>=12500)lift()}
+function lift(){
+  if(stage!=='stop')return;stage='quiet';on=false;goal=0;arm(false);run();
+  const x=log.find(x=>x.t===cur);if(x){x.n++;x.at=Date.now()}else log.unshift({t:cur,n:1,at:Date.now(),b:''});save();const n=log.find(x=>x.t===cur).n;
+  screen(el('div',{class:'c'},el('h2',{tabIndex:-1,textContent:'針が上がりました'}),el('p',{style:'margin-top:10px',textContent:`流れていたのは「${cur}」という曲です。頭の中で流れていても、それが事実とはかぎりません。`}),el('p',{style:'margin-top:8px',textContent:n>1?`この曲を止めたのは、${n}回目。また流れても、また上げれば大丈夫です。`:'また流れはじめても、失敗ではありません。何度でも上げられます。'}),btn('裏返して、B面を聴く',side,'go w'),btn('ここで終わる',home,'lk')));
+}
+function side(){
+  stage='pick';const o=A.find(a=>a[0]===cur),p=log.find(x=>x.t===cur)?.b,L=[...new Set([p,...(o?o.slice(1):G)].filter(Boolean))],i=el('input',{maxLength:40,autocomplete:'off',placeholder:'友だちになら、何て言う？','aria-label':'かわりに流す言葉を自分で書く'}),g=()=>{const t=i.value.trim();if(!t){i.focus();return}risk(t)?care():flip(t)};
+  i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)g()};
+  screen(el('p',{class:'c',textContent:`「${cur}」と思っている自分に`}),el('h2',{class:'c',tabIndex:-1,textContent:'どの言葉をかけますか？'}),el('p',{class:'c',style:'margin-top:4px',textContent:'いちばん、ほっとするものを選んでください。'}),el('div',{class:'op'},...L.map(t=>btn(t===p?`${t}（前に選んだ）`:t,()=>flip(t)))),el('div',{class:'row'},i,btn('これにする',g,'go')));
+}
+async function flip(t){
+  bs=t;stage='b';const x=log.find(x=>x.t===cur);if(x){x.b=t;save()}$('app').replaceChildren();
+  const f=$('flip'),sw=()=>{$('lab').setAttribute('fill','#ff6f61');$('side').textContent='B面';document.body.className='b'};
+  if(calm||!f.animate)sw();else{await f.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:320,easing:'ease-in'}).finished;sw();await f.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:380,easing:'ease-out'}).finished}
+  if(stage!=='b')return;arm(true);goal=.3;run();
+  screen(el('p',{class:'c',textContent:'B面、再生中'}),el('p',{class:'c ti',tabIndex:-1,textContent:`♪ ${t}`}),el('h2',{style:'margin-top:20px;font-size:20px',textContent:'次の1分、何をしますか？'}),el('div',{class:'op'},...N.map(t=>btn(t,()=>end(t)))));
+}
+function end(t){
+  stage='end';goal=.3;screen(el('div',{class:'c'},el('p',{class:'ti',style:'margin-top:12px',tabIndex:-1,textContent:t}),el('p',{textContent:'画面を閉じて、いってらっしゃい。'}),el('div',{class:'box',style:'text-align:left'},el('p',{textContent:`A面　${cur}`}),el('p',{style:'font-weight:900',textContent:`B面　${bs}`})),btn('最初の画面に戻る',home,'lk')));
+}
+home();
+}
+</script></body></html>
